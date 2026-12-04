@@ -1,0 +1,177 @@
+.analysis-card {
+    max-width: 800px;
+    margin: 60px auto;
+    text-align: center;
+}
+
+.analysis-icon {
+    width: 90px;
+    height: 90px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.12) 0%, rgba(14, 165, 233, 0.12) 100%);
+    border-radius: 50%;
+    color: var(--primary);
+    position: relative;
+}
+
+.analysis-icon::before {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    border: 2px solid rgba(79, 70, 229, 0.15);
+    animation: analysis-pulse 2s ease-out infinite;
+}
+
+.analysis-icon::after {
+    content: '';
+    position: absolute;
+    inset: -14px;
+    border-radius: 50%;
+    border: 2px solid rgba(14, 165, 233, 0.1);
+    animation: analysis-pulse 2s ease-out infinite 0.6s;
+}
+
+@keyframes analysis-pulse {
+    0% {
+        transform: scale(0.95);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(1.2);
+        opacity: 0;
+    }
+}
+
+.analysis-icon svg {
+    width: 44px;
+    height: 44px;
+}
+
+.analysis-card h2 {
+    margin-bottom: 12px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.analysis-card > p {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.progress-container {
+    height: 14px;
+    background: rgba(148, 163, 184, 0.15);
+    border-radius: 100px;
+    margin: 35px 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress-bar {
+    width: 10%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--secondary) 100%);
+    transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-bar::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    animation: shimmer 1.8s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.progress-label span {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.progress-label .progress-name {
+    color: var(--text-primary);
+}
+
+.progress-label .progress-percent {
+    color: var(--secondary-light);
+}
+
+.analysis-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.analysis-step {
+    padding: 18px 14px;
+    border-radius: var(--radius-md);
+    background: rgba(148, 163, 184, 0.08);
+    border: 1.5px solid transparent;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.analysis-step svg {
+    width: 28px;
+    height: 28px;
+    margin-bottom: 10px;
+}
+
+.analysis-step span {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 700;
+    font-size: 14px;
+    color: inherit;
+}
+
+.analysis-step p {
+    font-size: 12px;
+    margin: 0;
+    line-height: 1.4;
+}
+
+.analysis-step.active {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.18) 0%, rgba(6, 182, 212, 0.14) 100%);
+    border-color: rgba(99, 102, 241, 0.32);
+    color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(99, 102, 241, 0.18);
+}
+
+.analysis-step.completed {
+    background: linear-gradient(135deg, rgba(52, 211, 153, 0.18) 0%, rgba(6, 182, 212, 0.1) 100%);
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.3);
+}
+
+@media (max-width: 700px) {
+
+    .analysis-steps {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .analysis-card {
+        margin: 30px auto;
+    }
+
+}

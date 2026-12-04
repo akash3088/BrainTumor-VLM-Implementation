@@ -1,0 +1,63 @@
+
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing and development caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Hugging Face and downloaded model cache
+huggingface_cache/
+.cache/
+**/stored_tokens
+**/token
+*.safetensors
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Patient uploads and temporary MRI files
+backend/uploads/
+uploads/
+
+# Dataset files and downloaded archives
+datasets/
+data/
+*.zip
+*.nii
+*.nii.gz
+*.dcm
+*.mat
+
+# Temporary model testing outputs
+models/gradcam_test/
+
+# Generated project structure listings
+project_structure*.txt
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Entire Hugging Face cache
+huggingface_cache/

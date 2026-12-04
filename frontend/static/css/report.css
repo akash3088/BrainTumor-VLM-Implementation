@@ -1,0 +1,446 @@
+/* ============================================================
+   BRAIN TUMOR VLM — CLINICAL REPORT PAGE
+   ============================================================ */
+
+.report-card {
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.report-header {
+    text-align: center;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border-light);
+    margin-bottom: 28px;
+}
+
+.report-header h2 {
+    margin-bottom: 8px;
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.report-header p {
+    color: var(--text-secondary);
+    font-size: 14.5px;
+}
+
+.report-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    margin-top: 16px;
+    padding: 10px 20px;
+    background: rgba(79, 70, 229, 0.06);
+    border-radius: 100px;
+    border: 1px solid rgba(79, 70, 229, 0.15);
+}
+
+.report-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.report-meta strong {
+    color: var(--secondary-light);
+    font-weight: 700;
+}
+
+
+.report-section {
+    margin-bottom: 26px;
+}
+
+.report-section h3 {
+    margin-bottom: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.report-section h3::before {
+    content: '';
+    flex-shrink: 0;
+    width: 4px;
+    height: 20px;
+    background: linear-gradient(
+        180deg,
+        var(--primary) 0%,
+        var(--secondary) 100%
+    );
+    border-radius: 2px;
+}
+
+
+.report-information {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.35) 100%);
+    padding: 20px;
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(99, 102, 241, 0.2);
+    backdrop-filter: blur(12px);
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px 24px;
+}
+
+.report-information p {
+    margin: 0;
+    font-size: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+}
+
+.report-information p:last-child,
+.report-information p:nth-last-child(2):nth-child(odd) {
+    border-bottom: none;
+}
+
+.report-information p .label {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.report-information p .value {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.report-content {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.04) 0%, rgba(14, 165, 233, 0.04) 100%);
+    padding: 24px;
+    border-radius: var(--radius-md);
+    line-height: 1.75;
+    min-height: 80px;
+    border: 1.5px solid rgba(16, 185, 129, 0.15);
+    color: var(--text-secondary);
+    font-size: 14.5px;
+}
+
+.report-content.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--text-muted);
+}
+
+.report-content .spinner {
+    width: 22px;
+    height: 22px;
+    border: 2.5px solid rgba(79, 70, 229, 0.15);
+    border-top-color: var(--primary);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.report-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 32px;
+    flex-wrap: wrap;
+}
+
+/* ============================================================
+   PHASE 6.26 — MRI SLICE APPENDIX
+   ============================================================ */
+
+.mri-slice-appendix {
+    margin-top: 44px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border-light);
+}
+
+.mri-appendix-header {
+    margin-bottom: 20px;
+}
+
+.mri-appendix-header h3 {
+    margin-bottom: 8px;
+}
+
+.mri-appendix-header p {
+    margin: 0;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.mri-slice-status {
+    margin-bottom: 20px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.06) 0%, rgba(14, 165, 233, 0.04) 100%);
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(79, 70, 229, 0.15);
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.mri-slice-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.mri-slice-card {
+    position: relative;
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.35) 100%);
+    border: 1.5px solid rgba(99, 102, 241, 0.2);
+    border-radius: var(--radius-md);
+    padding: 12px;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+}
+
+.mri-slice-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.mri-slice-card.primary-slice {
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+
+.mri-slice-image-wrapper {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.4);
+}
+
+.mri-slice-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.mri-slice-label {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.mri-primary-badge {
+    display: inline-block;
+    margin: 6px auto 0;
+    padding: 3px 12px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+    border-radius: 100px;
+    letter-spacing: 0.03em;
+}
+
+.mri-slice-error {
+    padding: 24px;
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(239, 68, 68, 0.15);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    font-size: 14px;
+    grid-column: 1 / -1;
+    text-align: center;
+}
+
+/* ============================================================
+   DISCLAIMER
+   ============================================================ */
+
+.disclaimer {
+    margin-top: 40px;
+    padding: 20px 22px;
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(248, 113, 113, 0.08) 100%);
+    border-radius: var(--radius-md);
+    border: 1.5px solid rgba(251, 191, 36, 0.25);
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.disclaimer strong {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13.5px;
+    color: #fcd34d;
+}
+
+.disclaimer p {
+    margin-top: 8px;
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 800px) {
+
+    .mri-slice-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .report-information {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .report-information p:nth-last-child(2) {
+        border-bottom: 1px dashed rgba(148, 163, 184, 0.15);
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .report-actions {
+        flex-direction: column;
+    }
+
+    .report-actions .primary-button,
+    .report-actions .secondary-button {
+        width: 100%;
+    }
+
+    .mri-slice-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .report-meta {
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px 18px;
+    }
+
+}
+
+/* =========================================================
+   AI Visualization Appendix
+   ========================================================= */
+
+.ai-visualization-appendix {
+  margin-top: 36px;
+}
+
+.ai-appendix-header {
+  margin-bottom: 20px;
+}
+
+.ai-appendix-header h3 {
+  margin: 0 0 6px;
+}
+
+.ai-appendix-header p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.ai-visualization-status {
+  margin-bottom: 20px;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.06) 0%, rgba(79, 70, 229, 0.04) 100%);
+  border: 1.5px solid rgba(14, 165, 233, 0.15);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.ai-visualization-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ai-visualization-card {
+  border: 1.5px solid rgba(99, 102, 241, 0.2);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.55) 0%, rgba(15, 23, 42, 0.35) 100%);
+  backdrop-filter: blur(12px);
+  transition: all 0.3s ease;
+}
+
+.ai-visualization-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+.ai-visualization-image-wrapper {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  overflow: hidden;
+}
+
+.ai-visualization-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.ai-visualization-label {
+  padding: 14px 16px 6px;
+  font-weight: 700;
+  font-size: 14.5px;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.ai-visualization-description {
+  padding: 0 16px 16px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.55;
+}
+
+.ai-visualization-error {
+  grid-column: 1 / -1;
+  padding: 22px;
+  border: 1.5px solid rgba(239, 68, 68, 0.15);
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  text-align: center;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+  font-size: 14px;
+}
+
+@media (max-width: 800px) {
+  .ai-visualization-gallery {
+    grid-template-columns: 1fr;
+  }
+}

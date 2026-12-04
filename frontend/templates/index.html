@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>BrainTumor-VLM | AI-Powered MRI Analysis</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/upload.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <div class="bg-decoration">
+        <div class="gradient-orb orb-1"></div>
+        <div class="gradient-orb orb-2"></div>
+        <div class="gradient-orb orb-3"></div>
+    </div>
+
+    <header class="site-header">
+
+        <div class="header-container">
+
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 2a4 4 0 0 0-4 4c0 1.5.5 2.5 1 3.5C8 10 7 11 7 12c0 2 2 3 5 3s5-1 5-3c0-1-1-2-2-2.5.5-1 1-2 1-3.5a4 4 0 0 0-4-4z"/>
+                        <path d="M9 14v4"/>
+                        <path d="M15 14v4"/>
+                        <path d="M12 18v3"/>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>BrainTumor-VLM</h1>
+                    <span>AI-Powered Brain MRI Analysis Platform</span>
+                </div>
+            </div>
+
+            <div class="header-badge">
+                <span class="status-dot"></span>
+                Research Preview
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <main class="page-container">
+
+        <section class="hero">
+
+            <div class="hero-tag">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                </svg>
+                Clinical-Grade AI Vision Model
+            </div>
+
+            <h2>
+                Intelligent Brain MRI
+                <span class="hero-highlight">Tumor Analysis</span>
+            </h2>
+
+            <p>
+                Upload a 3D MRI volume and let our advanced vision-language model perform automated tumor detection,
+                precise classification, and detailed segmentation — generating comprehensive clinical insights in seconds.
+            </p>
+
+            <div class="hero-stats">
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-value">4-Class</div>
+                    <div class="stat-label">Tumor Classification</div>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <div class="stat-value">3D</div>
+                    <div class="stat-label">Volume Segmentation</div>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="upload-card">
+
+            <div class="section-heading">
+
+                <div class="heading-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                        <polyline points="17 8 12 3 7 8"/>
+                        <line x1="12" y1="3" x2="12" y2="15"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <h2>Upload MRI Study Scan</h2>
+
+                    <p>
+                        Supported medical imaging formats:
+                        <strong>.nii</strong> and
+                        <strong>.nii.gz</strong>
+                        <span class="format-hint">• Compressed as single .zip archive</span>
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form id="mriUploadForm">
+
+
+                <div class="drop-zone" id="dropZone">
+
+                    <input
+                        type="file"
+                        id="mriFile"
+                        name="file"
+                        accept=".zip"
+                        hidden
+                    >
+
+                    <div class="upload-icon">
+                        <div class="icon-ring">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2a4 4 0 0 0-4 4c0 1.5.5 2.5 1 3.5C8 10 7 11 7 12c0 2 2 3 5 3s5-1 5-3c0-1-1-2-2-2.5.5-1 1-2 1-3.5a4 4 0 0 0-4-4z"/>
+                                <path d="M9 14v4"/>
+                                <path d="M15 14v4"/>
+                                <path d="M12 18v3"/>
+                            </svg>
+                        </div>
+                        <div class="icon-wave"></div>
+                    </div>
+
+                    <h3>
+                        Select Patient MRI Study
+                    </h3>
+
+                    <p>
+                        Drag & drop your MRI ZIP archive here, or click to browse
+                    </p>
+
+                    <button
+                        type="button"
+                        id="chooseFileButton"
+                        class="secondary-button"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                        Choose MRI ZIP File
+                    </button>
+
+                </div>
+
+
+                <div
+                    id="selectedFileContainer"
+                    class="selected-file hidden"
+                >
+                    <div class="file-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                        </svg>
+                    </div>
+                    <div class="file-info">
+                        <span class="file-label">Selected Study:</span>
+                        <strong id="selectedFile">-</strong>
+                    </div>
+                    <button type="button" id="removeFileBtn" class="remove-file" title="Remove file">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="18" y1="6" x2="6" y2="18"/>
+                            <line x1="6" y1="6" x2="18" y2="18"/>
+                        </svg>
+                    </button>
+                </div>
+
+
+                <div
+                    id="uploadError"
+                    class="error-message hidden"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <span id="errorText"></span>
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="uploadButton"
+                    class="primary-button"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M5 3v4M3 5h4M6 17v4M4 19h4M14 3l6 6"/>
+                        <path d="M21 3v6h-6"/>
+                        <line x1="4" y1="12" x2="14" y2="12"/>
+                    </svg>
+                    <span>Upload &amp; Begin Analysis</span>
+                </button>
+
+
+            </form>
+
+        </section>
+
+
+        <section class="pipeline-card">
+
+            <div class="pipeline-header">
+                <h2>Analysis Pipeline</h2>
+                <p>End-to-end AI processing workflow</p>
+            </div>
+
+            <div class="pipeline">
+
+                <div class="pipeline-step">
+                    <div class="step-icon step-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                    </div>
+                    <div class="step-num">01</div>
+                    <p>MRI Upload</p>
+                    <span class="step-desc">Ingest &amp; validate</span>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon step-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <div class="step-num">02</div>
+                    <p>Preprocessing</p>
+                    <span class="step-desc">Normalize &amp; align</span>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon step-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <polyline points="21 15 16 10 5 21"/>
+                        </svg>
+                    </div>
+                    <div class="step-num">04</div>
+                    <p>Segmentation</p>
+                    <span class="step-desc">Region mapping</span>
+                </div>
+
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon step-3">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9 11l3 3L22 4"/>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                        </svg>
+                    </div>
+                    <div class="step-num">03</div>
+                    <p>Classification</p>
+                    <span class="step-desc">Tumor typing</span>
+                </div>
+
+                <div class="pipeline-connector">
+                    <div class="connector-line"></div>
+                    <div class="connector-dot"></div>
+                </div>
+
+                <div class="pipeline-step">
+                    <div class="step-icon step-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                            <polyline points="14 2 14 8 20 8"/>
+                            <line x1="16" y1="13" x2="8" y2="13"/>
+                            <line x1="16" y1="17" x2="8" y2="17"/>
+                            <polyline points="10 9 9 9 8 9"/>
+                        </svg>
+                    </div>
+                    <div class="step-num">05</div>
+                    <p>Clinical Report</p>
+                    <span class="step-desc">Insights generated</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <footer class="site-footer">
+
+        <div class="footer-content">
+            <div class="footer-brand">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a4 4 0 0 0-4 4c0 1.5.5 2.5 1 3.5C8 10 7 11 7 12c0 2 2 3 5 3s5-1 5-3c0-1-1-2-2-2.5.5-1 1-2 1-3.5a4 4 0 0 0-4-4z"/>
+                </svg>
+                <span>BrainTumor-VLM</span>
+            </div>
+            <p>Academic Research Project • For Research Use Only — Not for Clinical Diagnosis</p>
+        </div>
+
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+</body>
+
+</html>
